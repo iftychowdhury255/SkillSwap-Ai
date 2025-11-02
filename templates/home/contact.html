@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us | SkillSwap AI{% endblock %}
+
+{% block content %}
+<section class="contact-hero">
+    <div class="container">
+        <h1>Contact <span>SkillSwap AI</span></h1>
+        <p>Have a question or want to give feedback? Send us a message and we'll get back to you!</p>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn primary">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

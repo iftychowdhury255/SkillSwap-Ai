@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - SkillSwap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="skillswap-auth-container skillswap-bg-pattern">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="skillswap-card skillswap-fade-in">
+                    <div class="skillswap-card-header bg-primary text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-sign-in-alt skillswap-icon"></i>
+                            Login to SkillSwap
+                        </h3>
+                        <p class="mb-0 mt-2 opacity-75">Welcome back! Please sign in to your account.</p>
+                    </div>
+                    <div class="skillswap-card-body">
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show skillswap-alert" role="alert">
+                                    <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} me-2"></i>
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="skillswap-input-group">
+                                <label for="username" class="skillswap-form-label">
+                                    <i class="fas fa-user me-1"></i>Username
+                                </label>
+                                <input type="text" class="form-control skillswap-form-control" id="username" name="username" placeholder="Enter your username" required>
+                            </div>
+                            
+                            <div class="skillswap-input-group">
+                                <label for="password" class="skillswap-form-label">
+                                    <i class="fas fa-lock me-1"></i>Password
+                                </label>
+                                <input type="password" class="form-control skillswap-form-control" id="password" name="password" placeholder="Enter your password" required>
+                                <span class="skillswap-input-icon">
+                                    <i class="fas fa-eye-slash" onclick="togglePassword('password')" style="cursor: pointer;"></i>
+                                </span>
+                            </div>
+                            
+                            <button type="submit" class="btn skillswap-btn-primary w-100 mt-4">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                        </form>
+                        
+                        <div class="text-center mt-4">
+                            <p class="mb-0">Don't have an account? 
+                                <a href="{% url 'users:register' %}" class="skillswap-link">Create one here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword(fieldId) {
+    const passwordField = document.getElementById(fieldId);
+    const icon = passwordField.nextElementSibling.querySelector('i');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    } else {
+        passwordField.type = 'password';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    }
+}
+</script>
+{% endblock %}

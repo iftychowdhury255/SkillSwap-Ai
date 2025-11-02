@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - SkillSwap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Profile Header -->
+<div class="profile-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold">Welcome, {{ user.username }}!</h1>
+                <p class="lead mb-0">Ready to swap some skills? Share what you know and learn something new!</p>
+            </div>
+            <div class="col-md-2 text-end">
+                <a href="{% url 'users:logout' %}" class="btn btn-outline-light">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <!-- Circular Stats Row -->
+    <div class="profile-stats-row">
+        <div class="stat-circle skills-offered">
+            <i class="fas fa-star stat-icon"></i>
+            <span class="stat-number">8</span>
+            <span class="stat-label">Skills Offered</span>
+        </div>
+        
+        <div class="stat-circle skills-wanted">
+            <i class="fas fa-graduation-cap stat-icon"></i>
+            <span class="stat-number">5</span>
+            <span class="stat-label">Skills Wanted</span>
+        </div>
+        
+        <div class="stat-circle">
+            <i class="fas fa-exchange-alt stat-icon"></i>
+            <span class="stat-number">12</span>
+            <span class="stat-label">Skill Swaps</span>
+        </div>
+        
+        <div class="stat-circle rating">
+            <i class="fas fa-heart stat-icon"></i>
+            <span class="stat-number">4.8</span>
+            <span class="stat-label">Rating</span>
+        </div>
+    </div>
+
+    <!-- Skills Grid Section -->
+    <div class="skills-grid">
+        <!-- Skills I Can Teach -->
+        <div class="skill-box teaching">
+            <div class="skill-header">
+                <h3 class="skill-title">Web Development</h3>
+                <span class="skill-level expert">Expert</span>
+            </div>
+            <p class="skill-description">
+                Full-stack web development with modern technologies. I can help you build responsive websites and web applications.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Django</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Python</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-teach">
+                    <i class="fas fa-share me-1"></i>Offer Swap
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+
+        <div class="skill-box teaching">
+            <div class="skill-header">
+                <h3 class="skill-title">Graphic Design</h3>
+                <span class="skill-level intermediate">Intermediate</span>
+            </div>
+            <p class="skill-description">
+                Creative graphic design services including logo design, branding, and digital illustrations.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">Illustrator</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">UI/UX</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-teach">
+                    <i class="fas fa-share me-1"></i>Offer Swap
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+
+        <!-- Skills I Want to Learn -->
+        <div class="skill-box learning">
+            <div class="skill-header">
+                <h3 class="skill-title">Mobile App Development</h3>
+                <span class="skill-level beginner">Beginner</span>
+            </div>
+            <p class="skill-description">
+                Want to learn how to build cross-platform mobile applications for iOS and Android.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">React Native</span>
+                <span class="skill-tag">Flutter</span>
+                <span class="skill-tag">Mobile UI</span>
+                <span class="skill-tag">App Store</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-learn">
+                    <i class="fas fa-search me-1"></i>Find Teacher
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+
+        <div class="skill-box learning">
+            <div class="skill-header">
+                <h3 class="skill-title">Digital Marketing</h3>
+                <span class="skill-level intermediate">Intermediate</span>
+            </div>
+            <p class="skill-description">
+                Looking to enhance my digital marketing skills with focus on SEO and social media strategies.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">SEO</span>
+                <span class="skill-tag">Social Media</span>
+                <span class="skill-tag">Content Marketing</span>
+                <span class="skill-tag">Analytics</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-learn">
+                    <i class="fas fa-search me-1"></i>Find Teacher
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+
+        <!-- More Skills -->
+        <div class="skill-box teaching">
+            <div class="skill-header">
+                <h3 class="skill-title">Data Science</h3>
+                <span class="skill-level intermediate">Intermediate</span>
+            </div>
+            <p class="skill-description">
+                Data analysis and visualization using Python. I can teach you how to derive insights from data.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Pandas</span>
+                <span class="skill-tag">Matplotlib</span>
+                <span class="skill-tag">SQL</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-teach">
+                    <i class="fas fa-share me-1"></i>Offer Swap
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+
+        <div class="skill-box learning">
+            <div class="skill-header">
+                <h3 class="skill-title">Photography</h3>
+                <span class="skill-level beginner">Beginner</span>
+            </div>
+            <p class="skill-description">
+                Interested in learning professional photography techniques and photo editing.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">DSLR</span>
+                <span class="skill-tag">Lightroom</span>
+                <span class="skill-tag">Composition</span>
+                <span class="skill-tag">Editing</span>
+            </div>
+            <div class="skill-actions">
+                <button class="btn-skill btn-learn">
+                    <i class="fas fa-search me-1"></i>Find Teacher
+                </button>
+                <button class="btn-skill btn-edit">
+                    <i class="fas fa-edit me-1"></i>Edit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 class="mb-4">Ready to Swap Skills?</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-plus me-2"></i>Add New Skill
+                            </button>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-search me-2"></i>Find Swaps
+                            </button>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-info btn-lg w-100">
+                                <i class="fas fa-bell me-2"></i>My Requests
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
